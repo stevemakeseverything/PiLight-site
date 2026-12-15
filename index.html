@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PiLight - Freedom to control your laser</title>
+<meta name="description" content="PiLight: laser design and control for diode, CO2, fiber, MOPA and UV lasers. Free for macOS, Windows and Linux.">
+<link rel="canonical" href="https://pilight.app/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PiLight">
+<meta property="og:title" content="PiLight - Freedom to control your laser">
+<meta property="og:description" content="PiLight: laser design and control for diode, CO2, fiber, MOPA and UV lasers. Free for macOS, Windows and Linux.">
+<meta property="og:url" content="https://pilight.app/">
+<meta property="og:image" content="https://pilight.app/video/pilight-promo.jpg">
+<meta property="og:image:width" content="1920">
+<meta property="og:image:height" content="1080">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/favicon.png">
+<style>
+  :root {
+    --bg: hsl(212 28% 97%); --panel: #fff; --ink: hsl(212 30% 16%); --weak: hsl(212 14% 40%);
+    --line: hsl(212 22% 86%); --accent: hsl(208 68% 42%); --accent-ink: #fff; --soft: hsl(208 60% 94%);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: hsl(212 24% 11%); --panel: hsl(212 22% 15%); --ink: hsl(212 20% 92%); --weak: hsl(212 12% 70%);
+      --line: hsl(212 18% 26%); --accent: hsl(208 72% 66%); --accent-ink: hsl(212 40% 10%); --soft: hsl(208 30% 20%);
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 17px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Ubuntu, sans-serif;
+    background: var(--bg); color: var(--ink); }
+  a { color: var(--accent); }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+  /* the splash: the icon's laser scene and "Always free" across the top, on the icon's blue */
+  .splash { background: linear-gradient(#0a1a36, #1c4a92); }
+  /* at most 31 % of the window tall, so the download buttons show too; the artwork's blue and rail run far past
+     its 1600 × 470 middle, which is always shown whole, so wide windows show more of the sides
+     (made by scripts/make-splash.py: keep 29.375vw = 470 / 1600 in step with its WIDTH and HEIGHT) */
+  .splash img { display: block; width: 100%; height: min(31vh, 29.375vw); object-fit: cover; }
+  header { padding: 32px 0 24px; text-align: center; }
+  .tag { font-size: 20px; color: var(--weak); margin: 0 auto; max-width: 640px; }
+  .dl-title { margin: 22px 0 0; font-weight: 600; font-size: 15px; color: var(--weak); text-transform: uppercase;
+    letter-spacing: 0.6px; }
+  .downloads { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin: 14px 0 8px; }
+  .btn { display: inline-flex; flex-direction: column; align-items: center; min-width: 190px; padding: 12px 20px;
+    border-radius: 10px; border: 1px solid var(--line); background: var(--panel); color: var(--ink);
+    text-decoration: none; font-weight: 600; }
+  .btn small { font-weight: 400; color: var(--weak); font-size: 13px; }
+  .btn.main { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+  .btn.main small { color: inherit; opacity: 0.85; }
+  .btn:hover { filter: brightness(1.05); }
+  .current { display: inline-block; margin: 24px 0 0; padding: 4px 14px; border-radius: 999px;
+    background: var(--soft); color: var(--accent); font-size: 14px; font-weight: 600; text-decoration: none; }
+  .current:hover { text-decoration: underline; }
+  /* the links under the downloads: big enough to be seen beside the buttons */
+  .version { text-align: center; color: var(--weak); font-size: 18px; margin: 4px 0 32px; line-height: 1.8; }
+  .version a { font-weight: 600; }
+  /* the promo film: starts only when the visitor presses play (it has music), nothing but the picture loads before */
+  .film { max-width: 900px; margin: 0 auto 56px; }
+  .film video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 12px; background: #040a15;
+    box-shadow: 0 12px 40px hsl(212 40% 20% / 0.28); }
+  h2 { font-size: 28px; margin: 48px 0 16px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 16px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; }
+  .card h3 { margin: 0 0 6px; font-size: 18px; }
+  .card p { margin: 0; color: var(--weak); font-size: 15.5px; }
+  .card.big { grid-column: 1 / -1; padding: 24px 28px; border-color: var(--accent); background: var(--soft); }
+  .card.big h3 { font-size: 24px; }
+  .card.big p { font-size: 18px; color: var(--ink); }
+  .note { background: var(--soft); border-radius: 12px; padding: 16px 20px; font-size: 15.5px; }
+  footer { margin: 64px 0 40px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--weak);
+    font-size: 14px; display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; }
+</style>
+</head>
+<body>
+<div class="splash"><img src="img/splash.svg" alt="PiLight: always free, now and forever"></div>
+<div class="wrap">
+  <header>
+    <p class="tag">Laser design and control for diode, CO2, fiber, MOPA and UV lasers. Simple from the start, with
+      the advanced tools there when you need them.</p>
+    <a class="current" id="current" href="#" data-tag="v0.23.0">Version 0.23.0 · December 15, 2026 · What's new →</a>
+    <p class="dl-title">Download now: free, no sign-up</p>
+    <div class="downloads" id="downloads">
+      <a class="btn" data-os="mac" data-file="PiLight_{v}_universal.dmg" href="#" download><span>⬇ Download for Mac</span><small>Apple silicon and Intel · .dmg</small></a>
+      <a class="btn" data-os="win" data-file="PiLight_{v}_x64-setup.exe" href="#" download><span>⬇ Download for Windows</span><small>Windows 10 and 11, 64-bit · .exe</small></a>
+      <a class="btn" data-os="linux" data-file="PiLight_{v}_amd64.deb" href="#" download><span>⬇ Download for Linux</span><small>Ubuntu, Debian, Mint · .deb</small></a>
+      <a class="btn" data-os="linux" data-file="PiLight_{v}_amd64.AppImage" href="#" download><span>⬇ Download for Linux</span><small>Other distributions · AppImage</small></a>
+    </div>
+    <p class="version" id="version">Free. <a href="#" id="all">All versions and release notes</a> · <a href="help/index.html">Help and user guide</a> · <a href="mission.html">Our mission</a> · <a href="https://github.com/stevemakeseverything/PiLight/blob/main/docs/DRIVER-TUTORIAL.md">Driver guide for manufacturers</a></p>
+  </header>
+
+  <!-- the promo film (44 s, music and sound effects, no speech) -->
+  <div class="film">
+    <video controls playsinline preload="none" width="1920" height="1080" poster="video/pilight-promo.jpg"
+      aria-label="PiLight in 44 seconds: finding a laser, designing a sign, a material test, several lasers at once and the Virtual Laser. Music and on-screen text, no speech.">
+      <source src="video/pilight-promo.mp4" type="video/mp4">
+      <a href="video/pilight-promo.mp4">Watch the PiLight film (MP4)</a>
+    </video>
+  </div>
+
+  <h2>Why PiLight</h2>
+  <div class="grid">
+    <div class="card big"><h3>Community driven</h3><p>The PiLight software is open source and completely
+      free… no strings attached.</p></div>
+    <div class="card"><h3>Finding your laser actually works</h3><p>Find My Laser looks on USB and on your network at
+      the same time and names what it finds. No ports, protocols or baud rates to pick.</p></div>
+    <div class="card"><h3>More than "GRBL over USB"</h3><p>xTool's newer lasers on Wi-Fi or USB (X1, F2 Ultra, P3),
+      Aliencell lasers on Wi-Fi with their bed camera (X1, X1 Lite, E1), ComMarker galvo lasers on BSL and JCZ / EZCAD
+      cards, and GRBL diode lasers. New: a first version for Ruida CO2 lasers on a network, looking for testers (it
+      hasn't run on a real one yet).</p></div>
+    <div class="card"><h3>Several lasers at once</h3><p>Each laser gets its own tab with its own design, connection,
+      camera and console. Start a job on one and set up the next while it burns; the tabs show which are running.</p></div>
+    <div class="card"><h3>Opens your LightBurn work</h3><p>LightBurn projects, device files and material libraries
+      import directly.</p></div>
+    <div class="card"><h3>Smart galvo calibration</h3><p>Burn a grid of dots, take one photo and make one ruler
+      measurement: PiLight finds every dot and corrects the lens.</p></div>
+    <div class="card"><h3>Cameras, focus and material height</h3><p>Line designs up on the bed camera, and measure
+      material height and focus on the lasers that can.</p></div>
+    <div class="card"><h3>Material tests you see first</h3><p>Grid tests of speed, power, interval, frequency or
+      passes, shaded the way they should come out. Burn one straight from the window, with nothing left to tidy in
+      your design, and keep the winners in a material library for each laser.</p></div>
+    <div class="card"><h3>Design tools built in</h3><p>Text on a path or standing vertical, barcodes and QR codes, box
+      maker, arrays, tangent circles, image tracing, nesting with a live preview, variable text, print &amp; cut and an
+      art library.</p></div>
+    <div class="card"><h3>A Virtual Laser to play with</h3><p>Simulate any laser and watch jobs burn in 3D, rotary
+      included, with no hardware at all.</p></div>
+    <div class="card"><h3>Wrap designs round objects</h3><p>With a rotary, the canvas becomes the object's surface laid
+      out flat, so you see where the design lands on a tumbler or a glass.</p></div>
+    <div class="card"><h3>Keeps your laser's settings safe</h3><p>Back up a laser's settings and calibration to a file,
+      and restore them on any computer.</p></div>
+    <div class="card"><h3>Your language</h3><p>English, Deutsch, Español, Français, 简体中文, and more to come.</p></div>
+    <div class="card"><h3>Mac, Windows and Linux</h3><p>One app on all three, with in-app updates. A current Linux
+      version, where LightBurn's has stopped at 1.7.</p></div>
+    <div class="card"><h3>AI assistants welcome</h3><p>Assistants that speak MCP can work on the design and prepare
+      the job, but only you can start the laser.</p></div>
+    <div class="card"><h3>Yours to arrange</h3><p>Themes, a color editor, icon sets, toolbars and panels you can drag
+      where you like, and a keyboard shortcut for any command you choose.</p></div>
+  </div>
+
+  <h2>Our mission</h2>
+  <div class="grid">
+    <div class="card big"><h3>Free laser software for everyone</h3><p>PiLight's aim is to make lasers more approachable
+      to everyone, from a first-time maker to a small business. Laser manufacturers are invited to support their
+      lasers in PiLight and ship it with them. <a href="mission.html">Read our mission →</a>
+      · <a href="https://github.com/stevemakeseverything/PiLight/blob/main/docs/DRIVER-TUTORIAL.md">Step-by-step driver guide →</a></p></div>
+  </div>
+
+  <h2>Installing</h2>
+  <div class="grid">
+    <div class="card"><h3>Mac</h3><p>Open the .dmg and drag PiLight to Applications. PiLight isn't signed by Apple
+      yet, so the first time you open it macOS warns that it can't check it: click Done, then open System Settings ▸
+      Privacy &amp; Security, scroll to the bottom and click Open Anyway beside the message about PiLight. On macOS 14
+      and earlier, right-click PiLight and choose Open instead.</p></div>
+    <div class="card"><h3>Windows</h3><p>Run the setup program. If Windows SmartScreen warns, click More info, then
+      Run anyway. No administrator rights needed.</p></div>
+    <div class="card"><h3>Linux</h3><p>Ubuntu, Debian, Mint: install the .deb with
+      <code>sudo apt install ./PiLight_*.deb</code>. Other distributions: make the AppImage executable with
+      <code>chmod +x PiLight_*.AppImage</code> and run it. To use a laser on a USB cable, add yourself to the
+      <code>dialout</code> group once with <code>sudo usermod -aG dialout $USER</code>, then log out and back in.</p></div>
+  </div>
+
+  <h2>Help make PiLight better</h2>
+  <p class="note">Try it on your own projects (quit LightBurn first, so the two don't fight over the laser). If your
+    laser is marked <b>unverified</b>, a few jobs and a click on <b>Test OK…</b> in Laser Settings help the next
+    owner. Report problems with <b>Help ▸ Report a Problem…</b> in PiLight, or on
+    <a href="https://github.com/stevemakeseverything/PiLight-issues/issues">the issues page</a>.</p>
+
+  <footer>
+    <span>Given freely to the world by <a href="https://youtube.com/@stevemakeseverything">Steve Makes Everything</a></span>
+    <span><a href="mission.html">Our mission</a> · <a href="help/index.html">Help</a> · <a href="https://github.com/stevemakeseverything/PiLight-issues/issues">Report a problem</a></span>
+  </footer>
+</div>
+
+<script>
+// Each download button starts the installer for its system straight away. The file names carry the version, so
+// they're made from the version written in the page (id="current", data-tag); the newest release read from GitHub
+// replaces it when the page loads, so a newer release needs no change here to be downloaded (the version written in
+// the page is only the fallback when GitHub's API can't be reached).
+const REPO = "stevemakeseverything/PiLight-site"; // the public repo that holds the site and the release files
+const buttons = [...document.querySelectorAll("#downloads .btn")];
+document.getElementById("all").href = `https://github.com/${REPO}/releases`;
+const current = document.getElementById("current");
+const fileUrl = (tag, name) => `https://github.com/${REPO}/releases/download/${tag}/${name}`;
+const pointAt = (tag) => {
+  const v = tag.replace(/^v/, "");
+  for (const b of buttons) b.href = fileUrl(tag, b.dataset.file.replace("{v}", v));
+  current.href = `https://github.com/${REPO}/releases/tag/${tag}`;
+};
+pointAt(current.dataset.tag);
+
+// put the visitor's own system first
+const ua = navigator.userAgent;
+const os = /Mac/.test(ua) ? "mac" : /Win/.test(ua) ? "win" : /Linux|X11/.test(ua) ? "linux" : "";
+const first = buttons.find((b) => b.dataset.os === os);
+if (first) { first.classList.add("main"); first.parentNode.prepend(first); }
+
+fetch(`https://api.github.com/repos/${REPO}/releases/latest`)
+  .then((r) => (r.ok ? r.json() : Promise.reject()))
+  .then((rel) => {
+    pointAt(rel.tag_name);
+    for (const b of buttons) {
+      // the file as the release names it, if it's there, with its size
+      const want = b.dataset.file.replace("{v}", rel.tag_name.replace(/^v/, ""));
+      const ext = want.slice(want.lastIndexOf(want.includes("-setup") ? "-setup" : "."));
+      const a = rel.assets.find((x) => x.name === want) ?? rel.assets.find((x) => x.name.endsWith(ext));
+      if (a) {
+        b.href = a.browser_download_url;
+        b.querySelector("small").textContent += ` · ${Math.round(a.size / 1e6)} MB`;
+      }
+    }
+    const v = rel.tag_name.replace(/^v/, "");
+    const d = new Date(rel.published_at).toLocaleDateString(undefined, { year: "numeric", month: "long", day: "numeric" });
+    current.textContent = `Version ${v} · ${d} · What's new →`;
+  })
+  .catch(() => {});
+</script>
+</body>
+</html>
