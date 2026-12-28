@@ -244,6 +244,12 @@
     body.style.display = "none";
   };
   box.addEventListener("input", show);
+  // a result on this very page only moves within it, so the page has to come back in place of the results
+  results.addEventListener("click", (e) => {
+    if (e.ctrlKey || e.metaKey || e.shiftKey || !e.target.closest("a")) return;
+    box.value = "";
+    show();
+  });
   const q = new URLSearchParams(location.search).get("q");
   if (q) { box.value = q; show(); }
 })();
